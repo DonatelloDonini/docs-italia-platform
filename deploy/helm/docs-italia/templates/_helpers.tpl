@@ -116,6 +116,8 @@ esistente Helm non vede i valori: conta solo il nome. */}}
 {{- end }}
 - name: BUILD_PDF
   value: {{ .Values.config.buildPdf | quote }}
+- name: NOINDEX
+  value: {{ .Values.config.noindex | quote }}
 {{- if .Values.storage.enabled }}
 - name: STORAGE_DIR
   value: /data

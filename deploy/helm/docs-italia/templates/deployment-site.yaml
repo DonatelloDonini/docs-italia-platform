@@ -36,6 +36,8 @@ spec:
               value: {{ printf "http://%s:%v" (include "di.componentName" (dict "ctx" . "component" "server")) .Values.server.port | quote }}
             - name: SITE_URL
               value: {{ include "di.publicUrl" . | quote }}
+            - name: NOINDEX
+              value: {{ .Values.config.noindex | quote }}
             - name: HOME
               value: /tmp
             - name: BUN_RUNTIME_TRANSPILER_CACHE_PATH

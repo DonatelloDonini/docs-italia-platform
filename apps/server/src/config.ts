@@ -36,6 +36,8 @@ export interface Config {
   sessionTtlHours?: number;
   /** X-Forwarded-For affidabile (server dietro un proxy): TRUST_PROXY=1 */
   trustProxy?: boolean;
+  /** istanza di prova: X-Robots-Tag noindex su ogni risposta (NOINDEX=1) */
+  noindex?: boolean;
 
   webhookSecret?: string;
   /** audience attesa nei token OIDC delle GitHub Actions */
@@ -104,6 +106,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv = process.env): Config {
     magicLinkTtlMinutes: positive(env.MAGIC_LINK_TTL_MINUTES, 15),
     sessionTtlHours: positive(env.ADMIN_SESSION_TTL_HOURS, 8),
     trustProxy: env.TRUST_PROXY === '1',
+    noindex: env.NOINDEX === '1',
     webhookSecret: env.GITHUB_WEBHOOK_SECRET,
     oidcAudience: env.OIDC_AUDIENCE ?? publicUrl,
     oidcJwksUrl: env.OIDC_JWKS_URL ?? 'https://token.actions.githubusercontent.com/.well-known/jwks',

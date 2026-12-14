@@ -34,6 +34,10 @@ config:
   trustProxy: ""
   # "0": build senza PDF.
   buildPdf: "1"
+  # "1": fuori dai motori di ricerca (robots.txt "Disallow: /" e X-Robots-Tag
+  # noindex su ogni risposta). Attivo finché l'istanza non prende il dominio
+  # docs.italia.it (todo.md, 0.3, C3 e G4): allora "0".
+  noindex: "1"
   # Variabili non sensibili aggiuntive (mappa NOME: valore).
   env: {}
 

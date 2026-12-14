@@ -1,5 +1,7 @@
 # Nuovo Docs Italia — piano
 
+Versione 9 · 14 dicembre 2026 — sezione 0 aggiornata: istanza su AKS (decisione 4), per ora le organizzazioni italia e teamdigitale, istanza esclusa dai motori di ricerca
+
 Versione 8 · 11 dicembre 2026 — editor visuale come interfaccia principale, MyST solo come formato di salvataggio (5.3); frontmatter delle pagine e redirect (3.4, 3.7); studio desktop (5.7)
 
 Versione 7 · 11 dicembre 2026 — priorità al passaggio dal sito attuale al nuovo (sezione 0, con l'elenco dei task)
@@ -29,7 +31,11 @@ Le scelte principali:
 
 ## 0. Priorità attuale: sostituire il sito attuale
 
-Dall'11 dicembre 2026 la priorità è **mettere online la nuova piattaforma al posto di docs.italia.it**. Tutto quello che non serve al passaggio (RAG e MCP, studio ed editor, anteprime delle PR, GitHub Action con OIDC, Helm) aspetta.
+Dall'11 dicembre 2026 la priorità è **mettere online la nuova piattaforma al posto di docs.italia.it**. Tutto quello che non serve al passaggio (RAG e MCP, studio ed editor, anteprime delle PR, GitHub Action con OIDC) aspetta.
+
+**Infrastruttura di destinazione (decisa)**: il cluster AKS `developers-italia-prod`, con il chart di `deploy/helm/docs-italia` e la CI di `.github/workflows/ci.yml`. Due ambienti: **test** (`https://docs-italia-test.developers.italia.it`, deploy a ogni push su `main`) e **produzione** (`https://docs-italia.developers.italia.it`, deploy a ogni tag `vX.Y.Z`, con release GitHub). I values degli ambienti stanno in `teamdigitale/k8s-configuration`, `helm/docs-italia/`. Il dominio `docs.italia.it` arriverà su questa istanza al passaggio (G4).
+
+**Organizzazioni, per ora**: `italia` e `teamdigitale`, su cui abbiamo i permessi. AgID, INGV, icdp-digital-library e pagopa vengono dopo (A2).
 
 ### 0.1 Quando il passaggio è "fatto"
 
@@ -41,10 +47,10 @@ Dall'11 dicembre 2026 la priorità è **mettere online la nuova piattaforma al p
 
 ### 0.2 Da dove si parte
 
-- **Fatto**: server con sincronizzazione da `italia-conf`, worker, conversione RST, pubblicazione (12.7). Sito Astro con URL compatibili, alias, `_images/`, download ai vecchi URL, sitemap, canonici, pagina 410 per le versioni ritirate. Dashboard con magic link. Banco esteso con 201 versioni su 205. Demo locale con 229 versioni di 93 documenti.
+- **Fatto**: server con sincronizzazione da `italia-conf`, worker, conversione RST, pubblicazione (12.7). Sito Astro con URL compatibili, alias, `_images/`, download ai vecchi URL, sitemap, canonici, pagina 410 per le versioni ritirate. Dashboard con magic link. Banco esteso con 201 versioni su 205. Demo locale con 229 versioni di 93 documenti. **Istanza online su AKS** (chart Helm, immagini e chart pubblicati dalla CI, release v0.1.0 in produzione).
+- **Stato dell'istanza di produzione** (verificato il 14 dicembre 2026): 2 publisher, `italia` (71 documenti) e `teamdigitale` (3); ogni documento ha **solo la bozza**, perché le versioni dell'inventario non sono state importate (D3). L'ambiente di test risponde (`/api/health`), ma `/api/publishers` dà la pagina di errore di nginx: da controllare. Prima di C3 entrambi erano indicizzabili (`robots.txt` aperto, nessun `noindex`).
 - **Manca**:
-  - l'istanza online: `deploy/compose` non ha ancora il sito, la dashboard e un proxy con TLS, e la decisione 4 (dove gira l'istanza) è aperta;
-  - la sincronizzazione da GitHub reale: `GitHubForge` non è stato provato con una GitHub App, e il server ha sincronizzato solo 3 publisher su 6;
+  - la sincronizzazione da GitHub reale con la GitHub App: `GitHubForge` non è stato provato con un'App, e la modalità di accesso a GitHub della produzione va verificata in **Stato dei collegamenti**;
   - la **lista completa degli URL del sito attuale** (fotografia, 2.1, punto 4). `url-compat.ts` oggi prova solo la radice di ogni documento e di ogni versione, non le pagine, le immagini e le ancore;
   - le versioni archiviate, nel server e nel sito;
   - i redirect: tabella, regole e redirect personalizzati di Read the Docs (decisione 5).
@@ -56,8 +62,8 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 
 **A. Decisioni e accessi (bloccanti, da chiedere subito)**
 
-- [ ] **A1** Dove gira l'istanza (decisione 4): fornitore, chi la gestisce, budget, backup. Blocca C.
-- [ ] **A2** Accessi: chi gestisce il DNS di `docs.italia.it` e con quali tempi, la proprietà del dominio in Google Search Console, gli amministratori delle organizzazioni GitHub (italia, AgID, teamdigitale, INGV, icdp-digital-library, pagopa) per installare la GitHub App.
+- [x] **A1** Dove gira l'istanza (decisione 4): **AKS `developers-italia-prod`**, con i due ambienti di test e produzione (vedi sopra). Restano da scrivere chi la gestisce e i backup (C4).
+- [ ] **A2** Accessi: chi gestisce il DNS di `docs.italia.it` e con quali tempi, la proprietà del dominio in Google Search Console, gli amministratori delle organizzazioni GitHub per installare la GitHub App. **Per ora `italia` e `teamdigitale`**, su cui abbiamo i permessi; AgID, INGV, icdp-digital-library e pagopa dopo.
 - [ ] **A3** Redirect personalizzati di Read the Docs (decisione 5): chiederli a chi gestisce l'istanza attuale, con un dump o un export per progetto. Anche le impostazioni di dominio e di versione che l'API non espone.
 - [ ] **A4** Statistiche: verificare quale strumento usa oggi il sito (ad esempio Web Analytics Italia) e riportarlo sul nuovo, per poter confrontare il traffico prima e dopo il passaggio.
 - [ ] **A5** Testi di privacy, cookie e note legali (oggi sono segnaposto) e dichiarazione di accessibilità: chi li fornisce.
@@ -66,7 +72,7 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 
 **B. Fotografia e lista degli URL** (fase 0, ora bloccante per la verifica: se il lavoro su cloud non è pronto, la lista degli URL si fa qui perché è leggera)
 
-- [ ] **B1** Lista completa degli URL pubblici di `docs.italia.it`, dalla sitemap e da un crawl limitato al dominio: per ogni URL lo stato, la `Location` dei redirect attuali e il tipo (pagina, immagine, download, statico, altro). Salvata in `inventario/url-attuali.tsv`.
+- [ ] **B1** Lista completa degli URL pubblici di `docs.italia.it`: per ogni URL lo stato, la `Location` dei redirect attuali e il tipo (pagina, immagine, download, statico, altro). Salvata in `inventario/url-attuali.tsv`. **Come**: il sito non ha una sitemap (`/sitemap.xml` risponde 404, anche per progetto), ma ogni versione costruita con Sphinx pubblica `searchindex.js` con l'elenco di tutte le sue pagine (`docnames`), pagine orfane comprese: 205 richieste danno la lista delle pagine. Immagini, download e ancore vengono poi da un crawl lento di quelle pagine (B2). Non servono accessi.
 - [ ] **B2** Ancore: dal crawl, gli `id` presenti in ogni pagina delle versioni predefinite. Salvate in `inventario/ancore-attuali.jsonl`.
 - [ ] **B3** Download di PDF, EPUB e HTML compresso di tutte le 205 versioni (2.1, punto 2).
 - [ ] **B4** Copia dell'HTML delle versioni che non si ricostruiscono, o che non conviene ricostruire, per le versioni archiviate (2.1, punto 3).
@@ -76,18 +82,28 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 
 **C. Istanza online (di prova)** (A1)
 
-- [ ] **C1** `deploy/compose` completo per la produzione: sito (Astro, adapter Node), server, worker, dashboard, PostgreSQL, SeaweedFS, proxy con TLS. Senza MCP ed embedding, che sono facoltativi (8).
-- [ ] **C2** Immagini di sito, server e worker costruite in CI e pubblicate su un registry, con versione.
-- [ ] **C3** Dominio di prova (ad esempio `nuovo.docs.italia.it`, da decidere) escluso dai motori di ricerca: variabile d'ambiente che mette `Disallow: /` in `robots.txt` e `X-Robots-Tag: noindex` su ogni risposta. Oggi `robots.txt` permette tutto.
+- [x] **C1** Istanza di produzione: **chart Helm su AKS** (`deploy/helm/docs-italia`): sito, server con dashboard, worker, Job delle migrazioni, volume ReadWriteMany per i file, ingress con TLS (cert-manager); PostgreSQL esterno. `deploy/compose` resta per le installazioni piccole (8).
+- [x] **C2** Immagine del toolkit (server, worker e sito) e chart costruiti dalla CI e pubblicati su `ghcr.io`: `sha-<commit>` da `main`, `X.Y.Z` dai tag.
+- [x] **C3** Istanza fuori dai motori di ricerca: `NOINDEX=1` mette `Disallow: /` in `robots.txt` e `X-Robots-Tag: noindex, nofollow` su ogni risposta di sito, API e dashboard. Nel chart `config.noindex: "1"` per default; si mette a `"0"` solo in G4. Arriva sul test con il deploy da `main`, sulla produzione con il prossimo tag.
 - [ ] **C4** Backup di PostgreSQL e dell'object storage, con una prova di ripristino.
 - [ ] **C5** Monitoraggio: disponibilità, errori del server e del worker, e un **registro dei 404** con URL e referrer, consultabile dalla dashboard. Servirà soprattutto dopo il passaggio (G5).
 - [ ] **C6** Cache davanti al sito (proxy o CDN) e prova di carico sulle pagine più visitate (B6): il sito è renderizzato dal server a ogni richiesta.
 
 **D. Popolamento completo** (C1, A2)
 
-- [ ] **D1** GitHub App installata sulle sei organizzazioni e prova di `GitHubForge` (13, passo 2). Webhook attivi, così l'istanza di prova resta allineata ai repository fino al passaggio.
-- [ ] **D2** Sincronizzazione di tutti i 6 publisher (oggi 3). Decidere cosa fare di `organizzazione-quattro-gatti/docs-content2`, che sembra un documento di prova.
-- [ ] **D3** Le versioni di tutti i 105 documenti dall'inventario, con l'obiettivo del 100% delle versioni predefinite ricostruite.
+- [ ] **D1** GitHub App installata **su `italia` e `teamdigitale`** e prova di `GitHubForge` (13, passo 2); le altre quattro organizzazioni dopo. Webhook attivi, così l'istanza resta allineata ai repository fino al passaggio.
+- [ ] **D2** Sincronizzazione dei publisher: **per ora `italia` e `teamdigitale`** (fatta in produzione); gli altri 4 dopo. Decidere cosa fare di `organizzazione-quattro-gatti/docs-content2`, che sembra un documento di prova.
+- [ ] **D3** Le versioni dall'inventario, con l'obiettivo del 100% delle versioni predefinite ricostruite. **Per ora tutti i documenti attivi di `italia` e `teamdigitale`**: 65 documenti e 180 versioni dell'inventario (116 tag, 64 branch), senza `publiccodeyml`, `publiccodeyml-en` e `writing-toolkit`, le cui versioni non esistono più su GitHub (B7). Si importano con il seed dell'API, con l'inventario filtrato:
+
+  ```sh
+  jq '[ .[] | select(.repo|test("github.com/(italia|teamdigitale)/";"i"))
+        | select((.slug=="publiccodeyml" or .slug=="publiccodeyml-en" or .slug=="writing-toolkit") | not)
+        | select(.active_versions|length>0) ]' inventario/docs-italia-api-snapshot.json > seed.json
+  curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" -H 'content-type: application/json' \
+    --data @seed.json https://docs-italia.developers.italia.it/api/admin/seed
+  ```
+
+  Il seed accoda solo le versioni non ancora pubblicate; con il PDF attivo le build durano qualche ora.
 - [ ] **D4** Elenco dei documenti che mancano (105 nell'inventario, 86 nel banco esteso, 93 nella demo), con la causa di ciascuno.
 - [ ] **D5** I 25 documenti con URL `/docs/<documento>/…`: decidere l'URL nuovo (sotto publisher e progetto, se sono in `italia-conf`, oppure la stessa forma di oggi) e servire quello vecchio con un 301 o direttamente. Correggere `url-compat.ts`, che li conta come non importati.
 - [ ] **D6** Versioni archiviate nel server e nel sito (2.3, 13, passi 8 e 9): HTML della fotografia servito agli stessi URL con la cornice del nuovo sito. Ci vanno le versioni che non si costruiscono e le 4 non più scaricabili (B4).
@@ -126,12 +142,12 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 
 | Tappa | Task | Risultato |
 |---|---|---|
-| 1. Istanza di prova online | A1, A2, C1–C3, D1–D3 | URL di prova con i dati veri, aggiornato da GitHub |
+| 1. Istanza di prova online | A1, A2, C1–C3, D1–D3 | URL di prova con i dati veri, aggiornato da GitHub. Fatti A1, C1, C2, C3; per ora con `italia` e `teamdigitale` |
 | 2. Copertura dimostrata | B1, B2, D4–D7, E1–E6 | Rapporto: tutti i documenti, tutti gli URL, tutte le ancore |
 | 3. Pronti al passaggio | A3–A7, B3–B6, C4–C6, F1–F7, G1–G3 | Rapporto di prontezza approvato |
 | 4. Passaggio e stabilizzazione | G4–G7 | Dominio sul nuovo sito, 404 sotto controllo, sito attuale spento |
 
-Percorso critico: **A1 → C1 → D1 → D3 → E1 → F7 → G4**. **B1** non dipende da nulla e conviene farlo subito, perché senza la lista degli URL la compatibilità non si può dimostrare. In parallelo si può fare **D5**, il problema degli URL `/docs/…`.
+Percorso critico: **D3 → D1 → E1 → F7 → G4** (A1, C1 e C3 fatti). **B1** non dipende da nulla e conviene farlo subito, perché senza la lista degli URL la compatibilità non si può dimostrare. In parallelo si può fare **D5**, il problema degli URL `/docs/…`.
 
 ---
 
@@ -977,7 +993,7 @@ Da prendere:
 1. **Licenza** del codice e della specifica (ad esempio AGPL-3.0 o EUPL-1.2).
 2. **Commenti del forum** (`forum_italia`, `discourse`, 270 occorrenze): mantenere, sostituire con un link, o rimuovere.
 3. **PDF**: Paged.js è il motore predefinito nel monorepo e risolve i limiti di Chrome (4.5). Resta da decidere se basta, confrontandolo con il LaTeX attuale sui documenti con più `only:: format_latex`.
-4. **Dove gira l'istanza** di Docs Italia e chi gestisce la GitHub App sulle organizzazioni.
+4. **Dove gira l'istanza** di Docs Italia e chi gestisce la GitHub App sulle organizzazioni. **Decisa per l'istanza** (14 dicembre 2026): AKS `developers-italia-prod`, con il chart di `deploy/helm` (0, sezione 0.3, A1). Resta aperto chi gestisce la GitHub App.
 5. **Redirect personalizzati**: verificare se ne esistono nel database attuale.
 6. **Modello di embedding e dove calcolarlo**: modello aperto su infrastruttura propria (raccomandato) o fornitore esterno. Si decide con le misure della 7.5, ma va deciso subito se è disponibile una GPU.
 7. **Accesso al server MCP**: completamente pubblico con limiti, o con registrazione obbligatoria.

@@ -47,6 +47,12 @@ helm install docs-italia oci://ghcr.io/italia/charts/docs-italia --version <char
 curl -fsS -X POST -H "Authorization: Bearer $ADMIN_TOKEN" https://docs.example.org/api/admin/sync/<organizzazione>
 ```
 
+**Motori di ricerca**: `config.noindex` è `"1"` per default. Sito, API e
+dashboard rispondono con `X-Robots-Tag: noindex` e `robots.txt` esclude
+tutto, perché l'istanza non deve comparire nei risultati con un dominio
+diverso da docs.italia.it. Si mette a `"0"` solo il giorno del passaggio del
+dominio (todo.md, 0.3, G4).
+
 Al posto di `secrets.*` si può indicare un Secret con le stesse chiavi
 (`DATABASE_URL`, `ADMIN_TOKEN`, …): `secrets.existingSecret`. Se lo sincronizza
 una `SecretProviderClass` del driver Secrets Store CSI (per esempio da Azure Key

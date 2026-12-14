@@ -66,6 +66,7 @@ Come collegare le organizzazioni GitHub (App o token) e aggiungerle dalla dashbo
 | `MAGIC_LINK_TTL_MINUTES`, `ADMIN_SESSION_TTL_HOURS` | Durata del link (15) e della sessione (8) |
 | `TRUST_PROXY=1` | L'indirizzo del client da `X-Forwarded-For` (server dietro un proxy), per il limite di frequenza |
 | `DASHBOARD_OPEN=1` | Dashboard senza autenticazione: ammessa solo con `HOST` locale |
+| `NOINDEX=1` | Istanza di prova: `X-Robots-Tag: noindex` su ogni risposta (anche sul sito, con la stessa variabile, che in più esclude tutto in `robots.txt`) |
 | `BUILD_PDF=0` | Build senza PDF (sviluppo, test) |
 | `WORKER=0` | Solo API, senza worker |
 | `DOCS_ITALIA_PYTHON` | Python con Sphinx per i documenti RST |

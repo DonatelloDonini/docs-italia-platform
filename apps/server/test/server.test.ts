@@ -278,6 +278,13 @@ describe.skipIf(!available)('server', () => {
       ids = Object.fromEntries((await sql`select slug, id from version where document_id = ${docId}`).map((v: any) => [v.slug, v.id]));
     });
 
+    test('istanza di prova: X-Robots-Tag noindex su ogni risposta solo con NOINDEX=1', async () => {
+      expect((await app.request('/api/publishers')).headers.get('x-robots-tag')).toBeNull();
+      const hidden = createApp({ sql, config: { ...config, noindex: true }, oidc: async () => ({}) as any });
+      expect((await hidden.request('/api/publishers')).headers.get('x-robots-tag')).toBe('noindex, nofollow');
+      expect((await hidden.request('/api/admin/whoami')).headers.get('x-robots-tag')).toBe('noindex, nofollow');
+    });
+
     test('accesso: token, oppure aperta solo su indirizzo locale', async () => {
       expect((await app.request('/api/admin/whoami')).status).toBe(401);
       expect((await (await call('/whoami')).json()).actor).toBe('admin-token');

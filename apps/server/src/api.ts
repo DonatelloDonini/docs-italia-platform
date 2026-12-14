@@ -48,6 +48,14 @@ export function createApp({ sql, config, oidc }: AppDeps) {
 
   app.onError((err, c) => c.json({ error: err.message }, 500));
 
+  // istanza di prova fuori dai motori di ricerca (todo.md, 0.3, C3)
+  if (config.noindex) {
+    app.use('*', async (c, next) => {
+      await next();
+      c.header('X-Robots-Tag', 'noindex, nofollow');
+    });
+  }
+
   // ------------------------------------------------------------------ pubbliche
   app.get('/api/health', async (c) => {
     await sql`select 1`;
