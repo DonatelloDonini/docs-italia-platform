@@ -1072,6 +1072,8 @@ Già riportato nelle sezioni indicate:
 
 ### 12.5 Da segnalare a Italia Tailwind UI
 
+**Risolte tutte nella 0.3.0** (17 novembre 2026), adottata: verificato di nuovo il 14 dicembre 2026 sul pacchetto installato (nessun contenuto dimostrativo, escape, XHTML, id stabili, `core.css`/`original.css`/`components/*` esportati, `ita-prose`). Storia delle segnalazioni in `docs/segnalazioni/italia-tailwind-ui.md`.
+
 1. `header()` e `footer()` inseriscono contenuto dimostrativo quando un argomento manca, e il link del marchio è fisso a `#`.
 2. Le recipes non fanno escape degli argomenti e non producono XHTML (`<input>`, `<br>`, SVG senza namespace).
 3. `callout()` genera id con un contatore globale, diversi da una build all'altra.
