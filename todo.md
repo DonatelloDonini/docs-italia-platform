@@ -1,5 +1,7 @@
 # Nuovo Docs Italia — piano
 
+Versione 10 · 14 dicembre 2026 — seed ridotto (versione attuale e due precedenti per documento), lista degli URL del sito attuale in `data/` (B1), redirect dei vecchi URL in formato Astro, sitemap del sito (E7); release v0.2.0 in produzione
+
 Versione 9 · 14 dicembre 2026 — sezione 0 aggiornata: istanza su AKS (decisione 4), per ora le organizzazioni italia e teamdigitale, istanza esclusa dai motori di ricerca
 
 Versione 8 · 11 dicembre 2026 — editor visuale come interfaccia principale, MyST solo come formato di salvataggio (5.3); frontmatter delle pagine e redirect (3.4, 3.7); studio desktop (5.7)
@@ -48,7 +50,8 @@ Dall'11 dicembre 2026 la priorità è **mettere online la nuova piattaforma al p
 ### 0.2 Da dove si parte
 
 - **Fatto**: server con sincronizzazione da `italia-conf`, worker, conversione RST, pubblicazione (12.7). Sito Astro con URL compatibili, alias, `_images/`, download ai vecchi URL, sitemap, canonici, pagina 410 per le versioni ritirate. Dashboard con magic link. Banco esteso con 201 versioni su 205. Demo locale con 229 versioni di 93 documenti. **Istanza online su AKS** (chart Helm, immagini e chart pubblicati dalla CI, release v0.1.0 in produzione).
-- **Stato dell'istanza di produzione** (verificato il 14 dicembre 2026): 2 publisher, `italia` (71 documenti) e `teamdigitale` (3); ogni documento ha **solo la bozza**, perché le versioni dell'inventario non sono state importate (D3). L'ambiente di test risponde (`/api/health`), ma `/api/publishers` dà la pagina di errore di nginx: da controllare. Prima di C3 entrambi erano indicizzabili (`robots.txt` aperto, nessun `noindex`).
+- **Stato dell'istanza di produzione** (verificato il 14 dicembre 2026): 2 publisher, `italia` (71 documenti) e `teamdigitale` (3); ogni documento ha **solo la bozza**, perché le versioni dell'inventario non sono state importate (D3). L'ambiente di test ha solo `teamdigitale` (3 documenti); la pagina di errore di nginx vista su `/api/publishers` era passeggera. Prima di C3 entrambi erano indicizzabili (`robots.txt` aperto, nessun `noindex`); C3 è sul test dal deploy di `main` e in produzione con la release v0.2.0.
+- **La bozza** è la versione costruita dal branch predefinito del repository (`master` o `main`), come nel sito attuale: è pubblica, all'URL `/…/it/bozza/`, e non è un testo riservato in lavorazione. La versione *attuale* è un'altra cosa: quella predefinita, cioè l'ultima release (alias `stabile`) o quella indicata in `versions.default`. Coincidono solo nei documenti senza release (26 dei 65 di `italia` e `teamdigitale`). La piattaforma crea la bozza per ogni documento, anche dove il sito attuale non la pubblica (per esempio `codice-amministrazione-digitale-docs`): da decidere se nasconderla in quei casi.
 - **Manca**:
   - la sincronizzazione da GitHub reale con la GitHub App: `GitHubForge` non è stato provato con un'App, e la modalità di accesso a GitHub della produzione va verificata in **Stato dei collegamenti**;
   - la **lista completa degli URL del sito attuale** (fotografia, 2.1, punto 4). `url-compat.ts` oggi prova solo la radice di ogni documento e di ogni versione, non le pagine, le immagini e le ancore;
@@ -72,7 +75,7 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 
 **B. Fotografia e lista degli URL** (fase 0, ora bloccante per la verifica: se il lavoro su cloud non è pronto, la lista degli URL si fa qui perché è leggera)
 
-- [ ] **B1** Lista completa degli URL pubblici di `docs.italia.it`: per ogni URL lo stato, la `Location` dei redirect attuali e il tipo (pagina, immagine, download, statico, altro). Salvata in `inventario/url-attuali.tsv`. **Come**: il sito non ha una sitemap (`/sitemap.xml` risponde 404, anche per progetto), ma ogni versione costruita con Sphinx pubblica `searchindex.js` con l'elenco di tutte le sue pagine (`docnames`), pagine orfane comprese: 205 richieste danno la lista delle pagine. Immagini, download e ancore vengono poi da un crawl lento di quelle pagine (B2). Non servono accessi.
+- [x] **B1** Lista completa degli URL pubblici di `docs.italia.it`: per ogni URL lo stato, la `Location` dei redirect attuali e il tipo (pagina, immagine, download, statico, altro). **Fatto** (14 dicembre 2026): `data/url-attuali.tsv`, generato da `apps/site/scripts/url-attuali.ts`. Il sito non ha una sitemap (`/sitemap.xml` risponde 404, anche per progetto), ma ogni versione costruita con Sphinx pubblica `searchindex.js` con l'elenco di tutte le sue pagine (`docnames`) e i titoli, pagine orfane comprese. Risultato: 11.187 URL, di cui 8.820 pagine di 198 versioni (8.771 rispondono 200; le 49 che danno 404 sono tutte di `daf-docs`, nell'indice ma non pubblicate), più radici, pagine `/projects/`, download e i 611 file sotto `/media/` a cui i download rimandano. 7 versioni dell'inventario non hanno più `searchindex.js` (404, elencate dallo script). `genindex.html` risponde 404 ovunque. Mancano immagini e ancore, che vengono dal crawl delle pagine (B2).
 - [ ] **B2** Ancore: dal crawl, gli `id` presenti in ogni pagina delle versioni predefinite. Salvate in `inventario/ancore-attuali.jsonl`.
 - [ ] **B3** Download di PDF, EPUB e HTML compresso di tutte le 205 versioni (2.1, punto 2).
 - [ ] **B4** Copia dell'HTML delle versioni che non si ricostruiscono, o che non conviene ricostruire, per le versioni archiviate (2.1, punto 3).
@@ -92,20 +95,18 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 **D. Popolamento completo** (C1, A2)
 
 - [ ] **D1** GitHub App installata **su `italia` e `teamdigitale`** e prova di `GitHubForge` (13, passo 2); le altre quattro organizzazioni dopo. Webhook attivi, così l'istanza resta allineata ai repository fino al passaggio.
-- [ ] **D2** Sincronizzazione dei publisher: **per ora `italia` e `teamdigitale`** (fatta in produzione); gli altri 4 dopo. Decidere cosa fare di `organizzazione-quattro-gatti/docs-content2`, che sembra un documento di prova.
-- [ ] **D3** Le versioni dall'inventario, con l'obiettivo del 100% delle versioni predefinite ricostruite. **Per ora tutti i documenti attivi di `italia` e `teamdigitale`**: 65 documenti e 180 versioni dell'inventario (116 tag, 64 branch), senza `publiccodeyml`, `publiccodeyml-en` e `writing-toolkit`, le cui versioni non esistono più su GitHub (B7). Si importano con il seed dell'API, con l'inventario filtrato:
+- [ ] **D2** Sincronizzazione dei publisher: **per ora `italia` e `teamdigitale`** (fatta in produzione); gli altri 4 dopo. `organizzazione-quattro-gatti/docs-content2` è un documento di prova, senza publisher: non si importa (D5).
+- [ ] **D3** Le versioni dall'inventario, con l'obiettivo del 100% delle versioni predefinite ricostruite. **Per ora tutti i documenti attivi di `italia` e `teamdigitale`, con un seed ridotto**: basta mostrare che si può cambiare versione, quindi per ogni documento la bozza, la versione attuale e **le due precedenti**. Sono 65 documenti e 92 versioni (invece di 157): 26 bozze, che esistono già, e 66 versioni nuove; 19 documenti avranno più di una versione oltre alla bozza. Il documento che perde di più è `codice-amministrazione-digitale-docs` (da 35 a 3). Esclusi `publiccodeyml`, `publiccodeyml-en` e `writing-toolkit`, le cui versioni non esistono più su GitHub (B7). Il file è `data/seed-italia-teamdigitale.json`:
 
   ```sh
-  jq '[ .[] | select(.repo|test("github.com/(italia|teamdigitale)/";"i"))
-        | select((.slug=="publiccodeyml" or .slug=="publiccodeyml-en" or .slug=="writing-toolkit") | not)
-        | select(.active_versions|length>0) ]' inventario/docs-italia-api-snapshot.json > seed.json
   curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" -H 'content-type: application/json' \
-    --data @seed.json https://docs-italia.developers.italia.it/api/admin/seed
+    --data @data/seed-italia-teamdigitale.json https://docs-italia.developers.italia.it/api/admin/seed
   ```
 
-  Il seed accoda solo le versioni non ancora pubblicate; con il PDF attivo le build durano qualche ora.
+  Il seed accoda solo le versioni non ancora pubblicate. Le altre versioni dell'inventario si aggiungono dopo, rilanciando il seed con l'inventario completo filtrato per organizzazione.
 - [ ] **D4** Elenco dei documenti che mancano (105 nell'inventario, 86 nel banco esteso, 93 nella demo), con la causa di ciascuno.
-- [ ] **D5** I 25 documenti con URL `/docs/<documento>/…`: decidere l'URL nuovo (sotto publisher e progetto, se sono in `italia-conf`, oppure la stessa forma di oggi) e servire quello vecchio con un 301 o direttamente. Correggere `url-compat.ts`, che li conta come non importati.
+- [ ] **D5** I 25 documenti con URL `/docs/<documento>/…`: decidere l'URL nuovo (sotto publisher e progetto, se sono in `italia-conf`, oppure la stessa forma di oggi) e servire quello vecchio con un 301 o direttamente. Correggere `url-compat.ts`, che li conta come non importati. **Proposta già in `data/redirects.json`**: 301 verso publisher e progetto dell'inventario (per esempio `/docs/lg-pagopa-docs/…` → `/italia/pagopa/lg-pagopa-docs/…`).
+  **Deciso** (14 dicembre 2026): i documenti senza publisher **non si pubblicano**. Non sono in nessun italia-conf perché sono prove o lavori abbandonati, e i loro vecchi URL restano 404 (nessun redirect). Nell'inventario sono `cie-id-overview` (org `italia`, documento iniziato e mai portato avanti) e `docs-content2` (org `organizzazione-quattro-gatti`, contenuto di prova), entrambi senza versioni attive. In futuro la dashboard permetterà di assegnarli a un progetto e pubblicarli, scrivendo in `italia-conf` con l'API di GitHub (6.6, "Documenti senza publisher").
 - [ ] **D6** Versioni archiviate nel server e nel sito (2.3, 13, passi 8 e 9): HTML della fotografia servito agli stessi URL con la cornice del nuovo sito. Ci vanno le versioni che non si costruiscono e le 4 non più scaricabili (B4).
 - [ ] **D7** Errori del controllo nelle versioni predefinite: distinguere quelli della conversione, da correggere prima del passaggio, da quelli dei sorgenti, rotti anche oggi, che si segnalano agli editori (13, passi 12 e 13).
 
@@ -113,10 +114,11 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 
 - [ ] **E1** Test di compatibilità su **tutti gli URL di B1**, non solo sulle radici: pagine, sottocartelle, `index.html`, `pagina-singola.html`, `_images/`, download. Per ogni URL il risultato atteso (200, 301 verso X, 410) e quello ottenuto. Rapporto in `inventario/compat-url.md`. Gira contro l'istanza di prova, in CI o di notte.
 - [ ] **E2** Tabella dei redirect nel server (PostgreSQL), applicata prima del 404, gestibile dalla dashboard e importabile da file. Tipi: URL esatto, prefisso (documento spostato), versione non più pubblicata verso la stessa pagina della predefinita.
-- [ ] **E3** Regole per i percorsi propri di Sphinx e di Read the Docs che compaiono in B1: `_static/`, `_sources/*.txt`, `genindex.html`, `search.html?q=` (verso `/ricerca`), `objects.inv` (usato dall'intersphinx di altri documenti: decidere se generarlo), le pagine `/projects/<documento>/` e quelle di publisher e progetto.
+- [ ] **E3** Regole per i percorsi propri di Sphinx e di Read the Docs che compaiono in B1: `_static/`, `_sources/*.txt`, `genindex.html`, `search.html?q=` (verso `/ricerca`), `objects.inv` (usato dall'intersphinx di altri documenti: decidere se generarlo), le pagine `/projects/<documento>/` e quelle di publisher e progetto. **Fatti** (14 dicembre 2026): i redirect che dipendono dal documento sono nel formato di `redirects` di Astro, in `data/redirects.json`, generato dall'inventario con `apps/site/scripts/redirect.ts` e caricato da `astro.config.mjs` al build. Sono `/projects/<documento>/` verso la radice del documento e `/docs/<documento>/…` (D5). Quelli che non dipendono dal documento sono route del sito: `/media/<formato>/<documento>/<versione>/<file>` verso il download, `/search/?q=&project=` e `…/search.html?q=` verso `/ricerca`. Restano `_static/`, `_sources/` e `objects.inv`.
 - [ ] **E4** Redirect personalizzati di Read the Docs (A3) importati nella tabella.
 - [ ] **E5** Ancore: confronto fra gli id di B2 e quelli delle pagine nuove. Dove mancano, il convertitore emette anche l'id vecchio (6.4). Rapporto con il numero di ancore perse per documento.
 - [ ] **E6** Sitemap e canonici confrontati con quelli attuali. La sitemap elenca solo URL che rispondono 200.
+- [ ] **E7** **Sitemap del sito**, da inviare a Search Console in G4. Oggi c'è `/sitemap.xml` scritto a mano (`apps/site/src/pages/sitemap.xml.ts`): pagine istituzionali, publisher, progetti e pagine delle versioni predefinite, letti dall'API (`/api/sitemap`). Da decidere se tenerla così o passare al plugin `@astrojs/sitemap`. Il plugin genera la sitemap al build e, con `output: 'server'`, vede solo le pagine statiche: le pagine dei documenti, che sono dinamiche, andrebbero passate a mano con `customPages`, e ogni nuova pubblicazione richiederebbe un nuovo build. Per un sito che cambia a ogni pubblicazione la sitemap generata a ogni richiesta è più adatta. In ogni caso servono: un indice di sitemap quando le pagine superano 50.000 (oggi circa 9.000), `lastmod` dalla data della build e le versioni non predefinite escluse.
 
 **F. Verifica e qualità** (D, E)
 
@@ -147,7 +149,7 @@ Le sigle servono a citare i task da commit, issue e dashboard. Fra parentesi le 
 | 3. Pronti al passaggio | A3–A7, B3–B6, C4–C6, F1–F7, G1–G3 | Rapporto di prontezza approvato |
 | 4. Passaggio e stabilizzazione | G4–G7 | Dominio sul nuovo sito, 404 sotto controllo, sito attuale spento |
 
-Percorso critico: **D3 → D1 → E1 → F7 → G4** (A1, C1 e C3 fatti). **B1** non dipende da nulla e conviene farlo subito, perché senza la lista degli URL la compatibilità non si può dimostrare. In parallelo si può fare **D5**, il problema degli URL `/docs/…`.
+Percorso critico: **D3 → D1 → E1 → F7 → G4** (A1, B1, C1 e C3 fatti). Con la lista degli URL di B1 si può scrivere E1. In parallelo: B2 (ancore) e la decisione su **D5**, per cui c'è già una proposta di redirect.
 
 ---
 
@@ -784,6 +786,15 @@ GITHUB_WEBHOOK_SECRET=…
 - Log delle build e dei webhook ricevuti, con la possibilità di rilanciare una build o una sincronizzazione.
 - Problemi dei controlli (`docs-italia check`) con file, riga e link al file su GitHub.
 - Ricostruzione dell'indice di ricerca e degli embedding di un documento.
+
+**Documenti senza publisher** (futuro; deciso il 14 dicembre 2026, D5)
+
+Un repository di documentazione che nessun `italia-conf` elenca non si pubblica: oggi sono prove o lavori abbandonati (`cie-id-overview`, `docs-content2`). In futuro però ne compariranno di nuovi: un'amministrazione crea il repository prima di chiedere di aggiungerlo, oppure un progetto nuovo non è ancora stato censito. La dashboard dovrà:
+
+- elencarli, trovandoli nelle organizzazioni collegate: repository con `document_settings.yml`, `conf.py` o `toc.json`, non elencati in `projects_settings.yml`;
+- permettere di **assegnarli** a un progetto esistente del publisher dell'organizzazione, o a un progetto nuovo, e così pubblicarli;
+- scrivere l'assegnazione in `italia-conf` con l'API di GitHub, perché la configurazione resti nel repository e la sincronizzazione la ritrovi. Due modi: una pull request su `italia-conf`, consigliata, che lascia la revisione all'organizzazione, oppure un commit diretto. La GitHub App oggi chiede solo la lettura dei contenuti: per scrivere serve `contents: write`, più `pull_requests: write` per la pull request, limitato al repository `italia-conf` (6.5). Con il token serve lo stesso permesso;
+- dopo il merge, la sincronizzazione (webhook su `italia-conf`) importa il documento e accoda la bozza; ogni azione finisce nel registro di audit.
 
 **Stato dei collegamenti**
 

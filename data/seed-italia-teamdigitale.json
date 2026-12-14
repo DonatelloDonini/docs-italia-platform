@@ -1,0 +1,1097 @@
+[
+  {
+    "slug": "18app-esercenti-docs",
+    "repo": "https://github.com/italia/18app-esercenti-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "anpr",
+    "repo": "https://github.com/italia/anpr.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "d262df1cd83f9550ef854ff93abcf345f8dbff92",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "app-valutazione-modelli-docs",
+    "repo": "https://github.com/italia/app-valutazione-modelli-docs.git",
+    "default_version": "versione-attuale",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-attuale",
+        "identifier": "origin/versione-attuale",
+        "type": "branch"
+      },
+      {
+        "slug": "v2023.1",
+        "identifier": "origin/v2023.1",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "censimento-ict",
+    "repo": "https://github.com/italia/censimento-ict.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "cie-accessi-pinless-manuale-docs",
+    "repo": "https://github.com/italia/cie-accessi-pinless-manuale-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "651b15d41822f46917069e6b49362a42037495c1",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "cie-eid-saml-docs",
+    "repo": "https://github.com/italia/cie-eid-saml-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "cie-eid-sdk-docs",
+    "repo": "https://github.com/italia/cie-eid-sdk-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "cie-manuale-operativo-docs",
+    "repo": "https://github.com/italia/cie-manuale-operativo-docs.git",
+    "default_version": "master",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "master",
+        "identifier": "origin/master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "cie-manuale-tecnico-docs",
+    "repo": "https://github.com/italia/cie-manuale-tecnico-docs.git",
+    "default_version": "master",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "master",
+        "identifier": "origin/master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "cie-middleware-windows-docs",
+    "repo": "https://github.com/italia/cie-middleware-windows-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "master",
+        "identifier": "origin/master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "cloud-docs",
+    "repo": "https://github.com/italia/cloud-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "2020.1",
+        "identifier": "1d947f2751e2e02373e9eec8e2a6b86e69d50d49",
+        "type": "tag"
+      },
+      {
+        "slug": "2019.1",
+        "identifier": "797d7c216770672c6efc57f6b38c40390539c34c",
+        "type": "tag"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "dd8cbdb034384382cf1affa3af4f391eb50e622a",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "codice-amministrazione-digitale-docs",
+    "repo": "https://github.com/italia/codice-amministrazione-digitale-docs.git",
+    "default_version": "v2026-04-20",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v2026-04-20",
+        "identifier": "11771e8f07ce7ccdbf35a1e2a2a4d7b6a27ad4df",
+        "type": "tag"
+      },
+      {
+        "slug": "v2021-07-30",
+        "identifier": "7fad4498689249608de36665eb79607eeaf1476f",
+        "type": "tag"
+      },
+      {
+        "slug": "v2021-05-31",
+        "identifier": "961e4feb5ee4429589f9a3d1116ed261f5e93b1d",
+        "type": "tag"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "7fad4498689249608de36665eb79607eeaf1476f",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "daf-dataportal-it-docs",
+    "repo": "https://github.com/italia/daf-dataportal-it-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "master",
+        "identifier": "origin/master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "daf-docs",
+    "repo": "https://github.com/italia/daf-docs.git",
+    "default_version": "bozza",
+    "language": "en",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "daf-piano-di-sviluppo",
+    "repo": "https://github.com/italia/daf-piano-di-sviluppo.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "dati-semantic-guida-ndc-docs",
+    "repo": "https://github.com/teamdigitale/dati-semantic-guida-ndc-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "design-asl-docs",
+    "repo": "https://github.com/italia/design-asl-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "design-comuni-docs",
+    "repo": "https://github.com/italia/design-comuni-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      },
+      {
+        "slug": "v2024.1",
+        "identifier": "origin/v2024.1",
+        "type": "branch"
+      },
+      {
+        "slug": "v2023.3",
+        "identifier": "origin/v2023.3",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "design-linee-guida-docs",
+    "repo": "https://github.com/italia/design-linee-guida-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "2020.1",
+        "identifier": "d0dcbc44306984261f67665696e3cf86f5364f3a",
+        "type": "tag"
+      },
+      {
+        "slug": "2019.2",
+        "identifier": "a2af6f66c17e74bdebbdb1b6d39519b69b5abb00",
+        "type": "tag"
+      },
+      {
+        "slug": "2019.1",
+        "identifier": "d8f7633831b6b29fb5d1b3e46131185c03c7ac51",
+        "type": "tag"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "7c87fa19f4aee7e317dcc475545fd7d9583ed981",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "design-musei-docs",
+    "repo": "https://github.com/italia/design-musei-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "design-report-ricerca-comuni-docs",
+    "repo": "https://github.com/italia/design-report-ricerca-comuni-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "design-scuole-docs",
+    "repo": "https://github.com/italia/design-scuole-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      },
+      {
+        "slug": "v2023.3",
+        "identifier": "origin/v2023.3",
+        "type": "branch"
+      },
+      {
+        "slug": "v2023.2",
+        "identifier": "origin/v2023.2",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "design-scuole-wordpress-theme-docs",
+    "repo": "https://github.com/italia/design-scuole-wordpress-theme-docs.git",
+    "default_version": "v2022.1",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v2022.1",
+        "identifier": "a42cab71fe84e530ede9c77e140c47f51a3075bb",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "design-ux-cittadini-once-only-docs",
+    "repo": "https://github.com/italia/design-UX-cittadini-once-only-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "docs-italia-guide",
+    "repo": "https://github.com/italia/docs-italia-guide.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "foia-circolare2-docs",
+    "repo": "https://github.com/italia/foia-circolare2-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "2e1e3f075b8db736a89d76795c6bbb540cacb18c",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "gl-acquisition-and-reuse-software-for-pa-docs",
+    "repo": "https://github.com/italia/gl-acquisition-and-reuse-software-for-pa-docs.git",
+    "default_version": "stabile",
+    "language": "en",
+    "active_versions": [
+      {
+        "slug": "master",
+        "identifier": "origin/master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "24d0eb5a915b13146c194f582f5a2fdaae2d7bea",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "gl-tourism-digital-hub-interoperabilita-docs",
+    "repo": "https://github.com/italia/gl-tourism-digital-hub-interoperabilita-docs.git",
+    "default_version": "main",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "main",
+        "identifier": "origin/main",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "guida-sviluppo-gestione-software-libero",
+    "repo": "https://github.com/italia/guida-sviluppo-gestione-software-libero.git",
+    "default_version": "2022-05",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "2022-05",
+        "identifier": "ceb8baa3a3178df81ac8040d295bc33c1a05c44b",
+        "type": "tag"
+      },
+      {
+        "slug": "2022-03",
+        "identifier": "440bc1d7dc983103c7183e19b45793a43310ee4d",
+        "type": "tag"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "ceb8baa3a3178df81ac8040d295bc33c1a05c44b",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "icdp-pnd-circolazione-riuso-docs",
+    "repo": "https://github.com/italia/ICDP-PND-circolazione-riuso-docs.git",
+    "default_version": "v1.0-giugno-2022",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v1.0-giugno-2022",
+        "identifier": "aac52288338bfba47c439e0c89eaa168a9866b9e",
+        "type": "tag"
+      },
+      {
+        "slug": "consultazione",
+        "identifier": "9beacae0df485a1f0952b8a9d4e467df60b4e971",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "icdp-pnd-digitalizzazione-docs",
+    "repo": "https://github.com/italia/ICDP-PND-digitalizzazione-docs.git",
+    "default_version": "v1.0-giugno-2022",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v1.0-giugno-2022",
+        "identifier": "04e4efaf09014b20f8fe5513ea01b5c5e266b890",
+        "type": "tag"
+      },
+      {
+        "slug": "consultazione",
+        "identifier": "d429f466715c2c5718f3ac6cd5eab79621b6dce7",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "icdp-pnd-dmp-docs",
+    "repo": "https://github.com/italia/ICDP-PND-dmp-docs.git",
+    "default_version": "v1.0-giugno-2022",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v1.0-giugno-2022",
+        "identifier": "d5d05469c6dd5b68fd398ed25ce9c5a1cdd5cd60",
+        "type": "tag"
+      },
+      {
+        "slug": "consultazione",
+        "identifier": "377e470352a76bea597e73aecc401a5625532923",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "icdp-pnd-docs",
+    "repo": "https://github.com/italia/ICDP-PND-docs.git",
+    "default_version": "v1.1-febbraio-2023",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v1.1-febbraio-2023",
+        "identifier": "63d28135ae6dd4945e077c1de22d891a3537989b",
+        "type": "tag"
+      },
+      {
+        "slug": "v1.0-giugno-2022",
+        "identifier": "ec8da1e1ced5ed2025aba03bb3adfd746bdb6c1a",
+        "type": "tag"
+      },
+      {
+        "slug": "consultazione",
+        "identifier": "df496f0fc3358a1e428b349aa506eec820e78e06",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "icdp-pnd-maturita-docs",
+    "repo": "https://github.com/italia/ICDP-PND-maturita-docs.git",
+    "default_version": "v1.0-giugno-2022",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v1.0-giugno-2022",
+        "identifier": "0fc83a209f68bd1f6f1ebe9829d70fef486c8aae",
+        "type": "tag"
+      },
+      {
+        "slug": "consultazione",
+        "identifier": "6a4cc704b7ddac70ad09ce9a42c21116fdb797b6",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "icdp-pnd-servizi-docs",
+    "repo": "https://github.com/italia/ICDP-PND-servizi-docs.git",
+    "default_version": "v1.0-giugno-2022",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v1.0-giugno-2022",
+        "identifier": "d01670b6f41ee2130cf61f103cea7c296ee4794c",
+        "type": "tag"
+      },
+      {
+        "slug": "consultazione",
+        "identifier": "88c969b72be4341b68e5132c4c312db1d19e6957",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "italian-cloud-strategy-docs",
+    "repo": "https://github.com/italia/italian-cloud-strategy-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "d073264425653a8c5b9b318436b07a56aeec232e",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "lg-acquisizione-e-riuso-software-per-pa-docs",
+    "repo": "https://github.com/italia/lg-acquisizione-e-riuso-software-per-pa-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "44c585d1cb60085ae13678056623e3c758a6de8b",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "lg-competenzedigitali-docs",
+    "repo": "https://github.com/italia/lg-competenzedigitali-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "060aa5e03ec2dbf67c665fbfab15a30e3489d7e4",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "lg-comunicazione-docs",
+    "repo": "https://github.com/italia/lg-comunicazione-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "df506a31f6634ab5fce5a6c8b5e634169a43a571",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "lg-design-servizi-web",
+    "repo": "https://github.com/italia/lg-design-servizi-web.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "5276444dc94d07e6df79b3f1afcdba794234abdf",
+        "type": "tag"
+      },
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "lg-misuraperformance-docs",
+    "repo": "https://github.com/italia/lg-misuraperformance-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "lg-patrimonio-pubblico",
+    "repo": "https://github.com/italia/lg-patrimonio-pubblico.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "4049c20e7d621faacab1983f671f4d3d9d4b7424",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "lg-tourism-digital-hub-interoperabilita-docs",
+    "repo": "https://github.com/italia/lg-tourism-digital-hub-interoperabilita-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "main",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "linee-guida-cataloghi-dati-dcat-ap-it",
+    "repo": "https://github.com/italia/linee-guida-cataloghi-dati-dcat-ap-it.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "8c5814009437cff9c76b75716045752a6b1f71fa",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "manuale-di-abilitazione-al-cloud-docs",
+    "repo": "https://github.com/italia/manuale-di-abilitazione-al-cloud-docs.git",
+    "default_version": "v1.4",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "v1.4",
+        "type": "branch"
+      },
+      {
+        "slug": "v1.4",
+        "identifier": "ebfbb175f4e1a4419835c05db1fd9da03e639aa0",
+        "type": "tag"
+      },
+      {
+        "slug": "v1.3",
+        "identifier": "4e036fc49aeeb91e05a86e31a6308f701395c009",
+        "type": "tag"
+      },
+      {
+        "slug": "v1.2",
+        "identifier": "dcb4988e6d4f136bcb80371ba8cb20ffd07d3359",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "manuale-operativo-design-docs",
+    "repo": "https://github.com/italia/manuale-operativo-design-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      },
+      {
+        "slug": "2022.1",
+        "identifier": "origin/2022.1",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "pagopa-avvisoanalogico-docs",
+    "repo": "https://github.com/italia/pagopa-avvisoanalogico-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "pagopa-docs-faq",
+    "repo": "https://github.com/italia/pagopa-docs-faq.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "5e08dddf727af480b8e744fe5f912c5df88aaeda",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "pagopa-specifichepagamenti-docs",
+    "repo": "https://github.com/italia/pagopa-specifichepagamenti-docs.git",
+    "default_version": "v3.0.0",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v3.0.0",
+        "identifier": "c096237cfd2641245a375c9d9a1abf2a4e81f27e",
+        "type": "tag"
+      },
+      {
+        "slug": "v2.5.1",
+        "identifier": "af0e65dd2d0985119228a92bbd8c75da84238705",
+        "type": "tag"
+      },
+      {
+        "slug": "v2.5.0",
+        "identifier": "9718dd3567451b1eef8dda336f8e8e35dba3747c",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "pdnd-guida-nomenclatura-eservice",
+    "repo": "https://github.com/italia/pdnd-guida-nomenclatura-eservice.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "piano-nazionale-innovazione-2025-docs",
+    "repo": "https://github.com/italia/piano-nazionale-innovazione-2025-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "d18dad8bd74474fa354a15afb268a479327beaea",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "piano-transizione-digitale-pcm-docs",
+    "repo": "https://github.com/italia/piano-transizione-digitale-pcm-docs.git",
+    "default_version": "master",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "master",
+        "identifier": "origin/master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "pianotri-elencobasidatichiave",
+    "repo": "https://github.com/italia/pianotri-elencobasidatichiave.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "23d5073bc561d273b48e0bee9c667ec2c6d6e301",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "pianotri-schede-bdin",
+    "repo": "https://github.com/italia/pianotri-schede-bdin.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "e142f043a2651e774c74d3efb3a62f82d9445dd7",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "pianotriennale-ict-doc",
+    "repo": "https://github.com/italia/pianotriennale-ict-doc.git",
+    "default_version": "2024-2026-agg-2026",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "2024-2026-agg-2026",
+        "identifier": "origin/2024-2026-agg-2026",
+        "type": "branch"
+      },
+      {
+        "slug": "2024-2026-agg-2025",
+        "identifier": "origin/2024-2026-agg-2025",
+        "type": "branch"
+      },
+      {
+        "slug": "2024-2026",
+        "identifier": "origin/2024-2026",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "policy-inserimento-catalogo-docs",
+    "repo": "https://github.com/italia/policy-inserimento-catalogo-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "8a2008700009516c1cd1dbe9c044b11eeb2fd27d",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "primi-due-anni-docs",
+    "repo": "https://github.com/teamdigitale/primi-due-anni-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "70752f65cee998f00316405a0b01e7006a0ef2be",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "programma-strategico-nazionale-per-intelligenza-artificiale-docs",
+    "repo": "https://github.com/italia/programma-strategico-nazionale-per-intelligenza-artificiale-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "main",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "programma-strategico-nazionale-per-intelligenza-artificiale-en-docs",
+    "repo": "https://github.com/italia/programma-strategico-nazionale-per-intelligenza-artificiale-en-docs.git",
+    "default_version": "bozza",
+    "language": "en",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "main",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "protocollo-intesa-corte-dei-conti-docs",
+    "repo": "https://github.com/teamdigitale/protocollo-intesa-corte-dei-conti-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "b70fe5ff0caf2ef63cb1ddaf63bd73f75e6981b5",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "relazionecommissionedigitale-docs",
+    "repo": "https://github.com/italia/relazionecommissionedigitale-docs.git",
+    "default_version": "bozza",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "bozza",
+        "identifier": "master",
+        "type": "branch"
+      }
+    ]
+  },
+  {
+    "slug": "spid-cie-oidc-docs",
+    "repo": "https://github.com/italia/spid-cie-oidc-docs.git",
+    "default_version": "versione-corrente",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "versione-corrente",
+        "identifier": "origin/versione-corrente",
+        "type": "branch"
+      },
+      {
+        "slug": "1.2.1",
+        "identifier": "a65aa1a6ccc2bf03d8c18dd8df2ee22ec2613316",
+        "type": "tag"
+      },
+      {
+        "slug": "1.1.5",
+        "identifier": "a9aebe6eb88f4818bcc207db0afbd47f20bef11e",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "spid-regole-tecniche",
+    "repo": "https://github.com/italia/spid-regole-tecniche.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "v34.1.14",
+        "identifier": "002bf87a6f7f89b84349fcadfe59d29aff30b98e",
+        "type": "tag"
+      },
+      {
+        "slug": "v34.1.13",
+        "identifier": "c1657e0be238164df72cab3388772230631d0963",
+        "type": "tag"
+      },
+      {
+        "slug": "v34.1.12",
+        "identifier": "e3c734c6002b53ff35c80f5a2ed611b637ff3cb0",
+        "type": "tag"
+      },
+      {
+        "slug": "stabile",
+        "identifier": "002bf87a6f7f89b84349fcadfe59d29aff30b98e",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "strategia-cloud-italia-docs",
+    "repo": "https://github.com/italia/strategia-cloud-italia-docs.git",
+    "default_version": "stabile",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "stabile",
+        "identifier": "eed73768c27e3d3f294b2f1d88be9ebe3bfefbda",
+        "type": "tag"
+      }
+    ]
+  },
+  {
+    "slug": "strategia-nazionale-competenze-digitali-docs",
+    "repo": "https://github.com/italia/strategia-nazionale-competenze-digitali-docs.git",
+    "default_version": "1.0",
+    "language": "it",
+    "active_versions": [
+      {
+        "slug": "1.0",
+        "identifier": "4b34a7f4128a3cb7d26df2642b0d4349cf568995",
+        "type": "tag"
+      }
+    ]
+  }
+]

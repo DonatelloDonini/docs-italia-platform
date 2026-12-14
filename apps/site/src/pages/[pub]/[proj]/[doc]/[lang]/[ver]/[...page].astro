@@ -78,6 +78,11 @@ if (!single && !current) {
   // pagina rinominata: redirect permanente al nuovo indirizzo, nella stessa versione
   const moved = wanted.map((w) => redirects[w]).find((to) => to && pages.some((p) => p.slug === to));
   if (moved) return Astro.redirect(href(moved), 301);
+  // ricerca di Sphinx (search.html?q=…): la ricerca del sito, dentro il documento
+  if (pageName === 'search') {
+    const q = new URLSearchParams({ q: Astro.url.searchParams.get('q') ?? '', document: doc });
+    return Astro.redirect(`/ricerca?${q}`, 301);
+  }
   return notFound();
 }
 

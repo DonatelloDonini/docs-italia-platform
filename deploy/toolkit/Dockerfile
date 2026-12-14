@@ -30,6 +30,8 @@ COPY package.json bun.lock ./
 COPY packages ./packages
 COPY apps ./apps
 COPY tests ./tests
+# redirect dei vecchi URL, letti da apps/site/astro.config.mjs al build
+COPY data/redirects.json ./data/redirects.json
 
 # Python con Sphinx e l'estensione di Docs Italia, per i documenti RST
 RUN python3 -m venv /opt/docs-italia/packages/sphinx/.venv \
