@@ -170,3 +170,7 @@ test('link e immagini: titolo con barra o virgolette, indirizzo con una parentes
     }
   }
 });
+
+test('codice in linea: gli spazi ai lati restano', () => {
+  for (const src of ['`  a  `', '` a`', '`a `', '` `', '`` `a` ``']) assert.equal(roundtrip(src), src);
+});

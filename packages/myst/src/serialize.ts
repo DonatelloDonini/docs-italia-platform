@@ -127,7 +127,9 @@ function inline(n: GenericNode, atLineStart: boolean): string {
     case 'inlineCode': {
       const v = n.value ?? '';
       const ticks = '`'.repeat(longestRun(v, '`') + 1);
-      const pad = v.startsWith('`') || v.endsWith('`') ? ' ' : '';
+      // il parser toglie uno spazio per lato, se ci sono entrambi e c'è dell'altro
+      const stripped = v.startsWith(' ') && v.endsWith(' ') && v.trim() !== '';
+      const pad = stripped || v.startsWith('`') || v.endsWith('`') ? ' ' : '';
       return `${ticks}${pad}${v}${pad}${ticks}`;
     }
     case 'link': {
