@@ -139,3 +139,9 @@ test('voce di elenco con più blocchi: i paragrafi non si fondono', () => {
     assert.equal(roundtrip(src), src);
   }
 });
+
+test('direttiva dentro un elenco dentro una direttiva: quella esterna resta chiusa al posto giusto', () => {
+  for (const src of ['::::{note}\n- Voce\n  :::{tip}\n  Consiglio.\n  :::\n::::', '::::{note}\n- :::{tip}\n  Consiglio.\n  :::\n::::']) {
+    assert.equal(roundtrip(src), src);
+  }
+});

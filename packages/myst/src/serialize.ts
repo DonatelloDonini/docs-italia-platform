@@ -149,7 +149,8 @@ const indent = (s: string, pad: string) =>
     .join('\n');
 
 function fence(body: string, min = 3): string {
-  const runs = [...body.matchAll(/^(:{3,})/gm)].map((m) => m[1].length);
+  // anche rientrate: una direttiva dentro un elenco chiuderebbe quella esterna
+  const runs = [...body.matchAll(/^[ \t]*(?:(?:[-*+]|\d+[.)])[ \t]+)*(:{3,})/gm)].map((m) => m[1].length);
   return ':'.repeat(Math.max(min, ...runs.map((r) => r + 1)));
 }
 
