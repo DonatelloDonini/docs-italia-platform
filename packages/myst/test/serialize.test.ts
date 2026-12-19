@@ -155,3 +155,18 @@ test('testo che a inizio riga o in fondo a un titolo sembra Markdown resta testo
   assert.equal(roundtrip('## Linguaggio C \\#'), '## Linguaggio C \\#');
   assert.equal(roundtrip('## Linguaggio C#'), '## Linguaggio C#');
 });
+
+test('link e immagini: titolo con barra o virgolette, indirizzo con una parentesi sola', () => {
+  for (const url of ['b.md', 'b(c.md', 'b)c(.md', 'b(c).md']) {
+    for (const title of [undefined, 'C:\\', 'a "b"', 'a \\" b', 'a &amp; b']) {
+      for (const node of [
+        { type: 'link', url, title, children: [{ type: 'text', value: 'a' }] },
+        { type: 'image', url, title, alt: 'a' },
+      ]) {
+        const md = serializeBlocks([{ type: 'paragraph', children: [{ type: 'text', value: 'x ' }, node] }]);
+        const back = sourceBlocks(md + '\n')[0].nodes[0].children?.[1];
+        assert.deepEqual([back?.type, back?.url, back?.title], [node.type, url, title], md);
+      }
+    }
+  }
+});

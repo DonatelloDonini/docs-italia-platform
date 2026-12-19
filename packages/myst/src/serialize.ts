@@ -82,10 +82,29 @@ function urlText(url: string): string {
   if (!/%[0-9A-Fa-f]{2}/.test(url)) return url;
   try {
     const dec = decodeURI(url);
-    return /[\s()<>%]/.test(dec) || /[\x00-\x1f]/.test(dec) ? url : dec;
+    return /[\s()<>%\\]/.test(dec) || /[\x00-\x1f]/.test(dec) ? url : dec;
   } catch {
     return url;
   }
+}
+
+/** Le parentesi tonde di un indirizzo si possono lasciare così solo se sono a coppie. */
+function balancedParens(url: string): boolean {
+  let depth = 0;
+  for (const c of url) {
+    if (c === '(') depth++;
+    else if (c === ')' && --depth < 0) return false;
+  }
+  return depth === 0;
+}
+
+/** Quello che sta tra le tonde di un link o di un'immagine: indirizzo e titolo. */
+function linkTarget(n: GenericNode): string {
+  const url = urlText(n.url ?? '');
+  const dest = /\s/.test(url) || !balancedParens(url) ? `<${url}>` : url;
+  if (!n.title) return dest;
+  const title = n.title.replace(/\\(?=[!-/:-@[-`{-~]|$)|"|&(?=#?\w+;)/g, '\\$&');
+  return `${dest} "${title}"`;
 }
 
 export function serializeInline(nodes: GenericNode[] | undefined, atLineStart = true): string {
@@ -116,11 +135,10 @@ function inline(n: GenericNode, atLineStart: boolean): string {
       const only = n.children?.length === 1 && n.children[0].type === 'text' ? n.children[0].value : undefined;
       if (n.url && only === n.url && /^(https?|mailto):/i.test(n.url)) return `<${n.url}>`;
       if (!n.url) return text;
-      const url = urlText(n.url);
-      return `[${text}](${url.includes(' ') ? `<${url}>` : url}${n.title ? ` "${n.title.replace(/"/g, '\\"')}"` : ''})`;
+      return `[${text}](${linkTarget(n)})`;
     }
     case 'image':
-      return `![${escapeText(n.alt ?? '')}](${urlText(n.url ?? '')}${n.title ? ` "${n.title.replace(/"/g, '\\"')}"` : ''})`;
+      return `![${escapeText(n.alt ?? '')}](${linkTarget(n)})`;
     case 'break':
       return '\\\n';
     case 'footnoteReference':
