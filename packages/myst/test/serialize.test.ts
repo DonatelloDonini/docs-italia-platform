@@ -128,3 +128,14 @@ test('serie di trattini bassi, grassetti adiacenti, URL con lettere accentate', 
   assert.equal(link('../attivit%C3%A0.md'), '[vai](../attività.md)');
   assert.equal(link('a%20b.md'), '[vai](a%20b.md)');
 });
+
+test('voce di elenco con più blocchi: i paragrafi non si fondono', () => {
+  for (const src of [
+    '- Uno\n\n  Secondo paragrafo.\n- Due',
+    '1. Uno\n   - annidato\n\n   Dopo l’elenco annidato.',
+    '- Segue:\n\n  3. tre\n  4. quattro',
+    '- Uno\n  ```\n  codice\n  ```\n- Due',
+  ]) {
+    assert.equal(roundtrip(src), src);
+  }
+});

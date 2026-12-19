@@ -185,8 +185,8 @@ function passthrough(n: GenericNode, computed: string[]): Record<string, unknown
   return o;
 }
 
-export function serializeBlocks(nodes: GenericNode[] | undefined, separator = '\n\n'): string {
-  return (nodes ?? []).map(serializeBlock).filter((s) => s !== '').join(separator);
+export function serializeBlocks(nodes: GenericNode[] | undefined): string {
+  return (nodes ?? []).map(serializeBlock).filter((s) => s !== '').join('\n\n');
 }
 
 export function serializeBlock(n: GenericNode): string {
@@ -277,6 +277,22 @@ function serializeDefinitionList(n: GenericNode): string {
   return parts.join('\n');
 }
 
+/**
+ * Blocchi di una voce di elenco compatto: vanno a capo senza riga vuota solo se
+ * il secondo può interrompere il primo. Un paragrafo, o un elenco numerato che
+ * non parte da 1, diventerebbe la continuazione del testo che lo precede.
+ */
+function serializeItemBlocks(nodes: GenericNode[] | undefined): string {
+  let out = '';
+  for (const n of nodes ?? []) {
+    const text = serializeBlock(n);
+    if (!text) continue;
+    const interrupts = n.type === 'code' || n.type === 'blockquote' || n.type === 'admonition' || (n.type === 'list' && (!n.ordered || (n.start ?? 1) === 1));
+    out += out ? `${interrupts ? '\n' : '\n\n'}${text}` : text;
+  }
+  return out;
+}
+
 function serializeList(n: GenericNode): string {
   const loose = Boolean(n.spread);
   let num = n.start ?? 1;
@@ -286,7 +302,7 @@ function serializeList(n: GenericNode): string {
       const pad = ' '.repeat(marker.length + 1);
       // caselle di controllo (estensione tasklist)
       const box = li.checked === true ? '[x] ' : li.checked === false ? '[ ] ' : '';
-      const body = serializeBlocks(li.children, loose ? '\n\n' : '\n');
+      const body = loose ? serializeBlocks(li.children) : serializeItemBlocks(li.children);
       const [first, ...rest] = body.split('\n');
       return `${marker} ${box}${first}${rest.length ? `\n${indent(rest.join('\n'), pad)}` : ''}`;
     })
