@@ -176,3 +176,8 @@ test('titoli senza lettere né cifre: ancore "sezione", "sezione-2", …', () =>
   const doc = resolveDir(project({ 'index.md': '# Doc\n\n## ?\n\n## …\n\n## !\n' }, []));
   assert.deepEqual(doc.pages[0]!.sections.map((x) => x.anchor), ['doc', 'sezione', 'sezione-2', 'sezione-3']);
 });
+
+test('URL con codifica non valida: un problema per ogni link, la generazione continua', () => {
+  const doc = resolveDir(project({ 'index.md': '# Doc\n\n[a](attivit%E0.pdf) [b](#citt%E0) [c](a.md#citt%E0) ![d](citt%E0.png)\n', 'a.md': '# A\n' }, ['a.md']));
+  assert.deepEqual(doc.problems.map((p) => p.code), ['broken-link', 'broken-link', 'broken-anchor', 'missing-image']);
+});
