@@ -33,7 +33,7 @@ export function escapeText(s: string, atLineStart = false): string {
     .replace(/&(?=#?[a-zA-Z0-9]+;)/g, '\\&');
   // inizio di riga: il primo solo se il testo apre il blocco, gli altri sempre
   // (il testo convertito dall'RST conserva gli a capo del sorgente)
-  const lineStart = /^(\s*)(#{1,6}(?=\s|$)|>|[-+](?=\s)|\d+(?=[.)]\s)|=+\s*$|%|:{3,}|\((?=[^)]*\)=))/;
+  const lineStart = /^(\s*)(#{1,6}(?=\s|$)|>|[-+](?=\s|$)|-(?=[-\s|:]*$)|\d+(?=[.)](?:\s|$))|=+\s*$|%|~{3,}|:(?=\s|:{2})|\((?=[^)]*\)=))/;
   return out
     .split('\n')
     // per i numeri si protegge il punto ("1\\."): "\\1." non è un escape valido
@@ -195,7 +195,8 @@ export function serializeBlock(n: GenericNode): string {
   if (n.type === 'unsupported' && n.origin?.kind === 'directive') return rawDirective(n.origin);
   switch (n.type) {
     case 'heading':
-      return `${'#'.repeat(n.depth ?? 1)} ${serializeInline(n.children, false)}`;
+      // un "#" in fondo ("Linguaggio C #") sarebbe la chiusura del titolo
+      return `${'#'.repeat(n.depth ?? 1)} ${serializeInline(n.children, false).replace(/(^|\s)(#+)$/, '$1\\$2')}`;
     case 'paragraph':
       return serializeInline(n.children, true);
     case 'mystTarget':

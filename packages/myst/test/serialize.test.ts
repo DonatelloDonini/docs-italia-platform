@@ -145,3 +145,13 @@ test('direttiva dentro un elenco dentro una direttiva: quella esterna resta chiu
     assert.equal(roundtrip(src), src);
   }
 });
+
+test('testo che a inizio riga o in fondo a un titolo sembra Markdown resta testo', () => {
+  for (const value of ['---', 'a\n-', 'a\n---', 'a\n: b', 'a\n:::b', 'a\n~~~\nb', 'a\n1.', 'a | b\n--- | ---', '- - -']) {
+    const md = serializeBlocks([{ type: 'paragraph', children: [{ type: 'text', value }] }]);
+    const nodes = sourceBlocks(`Prima.\n\n${md}\n`).slice(1).flatMap((b) => b.nodes);
+    assert.deepEqual(nodes.map((n) => [n.type, n.children?.map((c) => c.value).join('')]), [['paragraph', value]], md);
+  }
+  assert.equal(roundtrip('## Linguaggio C \\#'), '## Linguaggio C \\#');
+  assert.equal(roundtrip('## Linguaggio C#'), '## Linguaggio C#');
+});
