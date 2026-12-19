@@ -147,8 +147,10 @@ function firstPass(project: Project, info: PageInfo, read: SourceReader, problem
   tree.children = lift(tree.children ?? [], file, problems);
 
   const anchors = new Set<string>();
-  const unique = (base: string) => {
-    let id = base || 'sezione';
+  const unique = (text: string) => {
+    // un titolo senza lettere latine né cifre ("?", "…") non dà uno slug
+    const base = text || 'sezione';
+    let id = base;
     for (let i = 2; anchors.has(id); i++) id = `${base}-${i}`;
     anchors.add(id);
     return id;
